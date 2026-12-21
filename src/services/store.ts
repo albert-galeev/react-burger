@@ -20,6 +20,6 @@ export const store = configureStore({
   devTools: import.meta.env.DEV,
 });
 
-export type TRootState = ReturnType<typeof store.getState>;
+export type TRootState = ReturnType<typeof rootReducer>;
 
 export type TAppDispatch = typeof store.dispatch;
