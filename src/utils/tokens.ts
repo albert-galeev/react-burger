@@ -2,7 +2,7 @@ import { STORAGE_KEYS } from '@utils/constants';
 import { request, ServerError } from '@utils/request';
 
 import type { TRequestOptions } from '@utils/request';
-import type { TTokensResponse } from '@utils/types';
+import type { TServerResponse, TTokensResponse } from '@utils/types';
 
 export function getAccessToken(): string {
   return localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN) ?? '';
@@ -26,17 +26,22 @@ export function removeTokens(): void {
   localStorage.removeItem(STORAGE_KEYS.REFRESH_TOKEN);
 }
 
-export async function refreshToken(): Promise<TTokensResponse> {
+export async function refreshToken(signal?: AbortSignal): Promise<TTokensResponse> {
   const refreshData = await request<TTokensResponse>('auth/token', {
     body: JSON.stringify({ token: getRefreshToken() }),
+    signal,
   });
 
+  signal?.throwIfAborted();
+  if (!refreshData.accessToken || !refreshData.refreshToken) {
+    throw new Error('Не удалось обновить сессию');
+  }
   saveTokens(refreshData);
 
   return refreshData;
 }
 
-export async function fetchWithRefresh<T>(
+export async function fetchWithRefresh<T extends TServerResponse>(
   endpoint: string,
   options: TRequestOptions
 ): Promise<T> {
@@ -45,7 +50,8 @@ export async function fetchWithRefresh<T>(
   } catch (error) {
     if (
       error instanceof ServerError &&
-      (error.statusCode === 401 || (error.statusCode === 403 && getRefreshToken()))
+      (error.statusCode === 401 || error.statusCode === 403) &&
+      getRefreshToken()
     ) {
       const refreshData = await refreshToken();
 

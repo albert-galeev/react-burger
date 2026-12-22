@@ -1,3 +1,4 @@
+import { isOrder, matchesOrder } from '@utils/orders';
 import { request } from '@utils/request';
 import {
   fetchWithRefresh,
@@ -11,6 +12,7 @@ import type {
   TAuthResponse,
   TIngredient,
   TMessageResponse,
+  TOrder,
   TServerResponse,
   TUser,
   TUserResponse,
@@ -35,6 +37,17 @@ async function getIngredients(signal?: AbortSignal): Promise<TIngredient[]> {
   });
 
   return response.data;
+}
+
+async function getOrder(id: string, signal: AbortSignal): Promise<TOrder> {
+  const response = await request<TServerResponse<{ order: unknown }>>(
+    `orders/${encodeURIComponent(id)}`,
+    { method: 'GET', signal }
+  );
+  if (!isOrder(response.order) || !matchesOrder(response.order, id)) {
+    throw new Error('Заказ не найден');
+  }
+  return response.order;
 }
 
 async function createOrder(ingredientIds: string[]): Promise<number> {
@@ -104,6 +117,7 @@ async function resetPassword(formData: TResetPasswordData): Promise<TMessageResp
 }
 
 export const api = {
+  getOrder,
   getIngredients,
   createOrder,
   register,

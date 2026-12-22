@@ -1,0 +1,5 @@
+.page {
+  width: min(640px, 100% - 40px);
+  margin: 0 auto;
+  padding: clamp(40px, 13.5vh, 140px) 0 40px;
+}

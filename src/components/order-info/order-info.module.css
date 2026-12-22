@@ -1,0 +1,72 @@
+.info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+
+.info h1,
+.info h2 {
+  font-weight: 500;
+}
+
+.info h1 + p {
+  margin-top: 8px;
+}
+
+.item > span:nth-child(2) {
+  max-width: 320px;
+}
+
+.number {
+  text-align: center;
+}
+
+.modalNumber {
+  padding: 20px 40px 0 0;
+}
+
+.info h2 {
+  margin-top: 60px;
+}
+
+.number ~ h2 {
+  margin-top: 70px;
+}
+
+.ingredients {
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  min-height: 64px;
+  max-height: 312px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (width <= 560px) {
+  .item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .item > :last-child {
+    grid-column: 2;
+  }
+}

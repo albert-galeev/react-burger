@@ -35,8 +35,56 @@
   justify-content: flex-end;
 }
 
+.link_position_last p {
+  max-width: min(28vw, 360px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .logo {
   display: flex;
   align-items: center;
   margin: 0 auto;
+}
+
+@media (width <= 1080px) {
+  .link_feed {
+    margin-left: 16px;
+  }
+}
+
+@media (width <= 960px) {
+  .menu_part_left,
+  .link_position_last {
+    flex-basis: auto;
+  }
+
+  .menu {
+    justify-content: space-between;
+  }
+
+  .link_position_last p {
+  max-width: min(28vw, 360px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.logo {
+    display: none;
+  }
+}
+
+@media (width <= 580px) {
+  .link {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .link p {
+    margin: 0;
+    font-size: 12px;
+    text-align: center;
+  }
 }

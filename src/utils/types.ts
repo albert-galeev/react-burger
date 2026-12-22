@@ -47,15 +47,39 @@ export type TLocationState = {
   backgroundLocation?: Location;
 };
 
-export type TServerResponse<T> = { success: boolean } & T;
+export type TServerResponse<T = unknown> = { success: boolean } & T;
 
 export type TTokensResponse = TServerResponse<{
   accessToken: string;
   refreshToken: string;
 }>;
 
-export type TAuthResponse = TTokensResponse & { user: TUser };
-
 export type TUserResponse = TServerResponse<{ user: TUser }>;
 
+export type TAuthResponse = TTokensResponse & TUserResponse;
+
 export type TMessageResponse = TServerResponse<{ message: string }>;
+
+export type TOrderStatus = 'created' | 'pending' | 'done';
+
+export type TOrder = {
+  _id: string;
+  number: number;
+  name?: string;
+  ingredients: string[];
+  status: TOrderStatus;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TOrderFeed = {
+  orders: TOrder[];
+  total: number;
+  totalToday: number;
+};
+
+export type TOrderInfo = Omit<TOrder, 'ingredients' | 'name'> & {
+  name: string;
+  ingredients: TIngredient[];
+  price: number;
+};

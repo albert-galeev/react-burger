@@ -19,8 +19,17 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
-  base: '',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'burger-ui': ['@krgaa/react-developer-burger-ui-components'],
+        },
+      },
+    },
+  },
   test: {
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./vitest-setup.ts'],

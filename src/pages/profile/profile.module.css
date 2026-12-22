@@ -1,9 +1,11 @@
 .page {
   display: flex;
+  flex-grow: 1;
   align-items: flex-start;
   box-sizing: border-box;
   width: 1240px;
   max-width: 100%;
+  min-height: 0;
   margin: 0 auto;
   padding-top: 120px;
 }
@@ -11,6 +13,16 @@
 .menu {
   flex-shrink: 0;
   width: 320px;
+}
+
+.orders {
+  width: min(1240px, 100% - 40px);
+  padding: 40px 0 20px;
+}
+
+.orders .menu {
+  width: 240px;
+  margin-top: 80px;
 }
 
 .list {
@@ -36,10 +48,43 @@
   opacity: 0.4;
 }
 
+.orders .hint {
+  opacity: 1;
+}
+
 .logout {
   width: 100%;
   padding: 0;
   background: none;
   border: none;
   cursor: pointer;
+}
+
+@media (width <= 800px) {
+  .orders {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  .orders .menu {
+    width: 100%;
+    margin: 0;
+  }
+
+  .orders .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .orders .link {
+    height: auto;
+    font-size: 16px;
+  }
+
+  .orders .hint {
+    display: none;
+  }
 }

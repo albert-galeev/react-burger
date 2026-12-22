@@ -22,7 +22,7 @@ export const ProfilePage = (): React.JSX.Element => {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${isOrdersPage ? styles.orders : ''}`}>
       <nav className={`${styles.menu} mr-15`}>
         <ul className={styles.list}>
           <li>

@@ -1,10 +1,15 @@
+import { OrderList } from '@components/order-list/order-list';
+import { useAppSelector } from '@services/hooks';
+import { selectHistory } from '@services/order-feed/order-feed-slice';
+
+import styles from './profile-order.module.css';
+
 export const ProfileOrderPage = (): React.JSX.Element => {
+  const { orders, ready, error } = useAppSelector(selectHistory);
+
   return (
-    <section>
-      <p className="text text_type_main-medium">История заказов</p>
-      <p className="text text_type_main-default text_color_inactive mt-4">
-        Страница находится в разработке
-      </p>
+    <section className={styles.history} aria-label="История заказов">
+      <OrderList orders={orders} ready={ready} error={error} personal />
     </section>
   );
 };
