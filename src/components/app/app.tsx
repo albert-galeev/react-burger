@@ -4,6 +4,8 @@ import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppHeader } from '@components/app-header/app-header';
 import { IngredientDetails } from '@components/ingredient-details/ingredient-details';
 import { Modal } from '@components/modal/modal';
+import { OrderInfo } from '@components/order-info/order-info';
+import { OrderStream } from '@components/order-stream/order-stream';
 import { ProtectedRoute } from '@components/protected-route/protected-route';
 import { FeedPage } from '@pages/feed/feed';
 import { ForgotPasswordPage } from '@pages/forgot-password/forgot-password';
@@ -11,6 +13,7 @@ import { Home } from '@pages/home/home';
 import { IngredientPage } from '@pages/ingredient/ingredient';
 import { LoginPage } from '@pages/login/login';
 import { NotFoundPage } from '@pages/not-found/not-found';
+import { OrderPage } from '@pages/order/order';
 import { ProfileFormPage } from '@pages/profile-form/profile-form';
 import { ProfileOrderPage } from '@pages/profile-order/profile-order';
 import { ProfilePage } from '@pages/profile/profile';
@@ -51,13 +54,22 @@ export const App = (): React.JSX.Element => {
     void navigate(-1);
   }
 
+  const orderModal = (
+    <Modal onClose={() => void navigate(-1)}>
+      <OrderInfo modal />
+    </Modal>
+  );
+
   return (
     <div className={styles.app}>
       <AppHeader />
       <Routes location={backgroundLocation ?? location}>
         <Route path={ROUTES.HOME} element={<Home />} />
         <Route path={ROUTES.INGREDIENT} element={<IngredientPage />} />
-        <Route path={ROUTES.FEED} element={<FeedPage />} />
+        <Route path={ROUTES.FEED} element={<OrderStream />}>
+          <Route index element={<FeedPage />} />
+          <Route path=":id" element={<OrderPage />} />
+        </Route>
         <Route
           path={ROUTES.LOGIN}
           element={<ProtectedRoute onlyUnAuth component={<LoginPage />} />}
@@ -79,12 +91,25 @@ export const App = (): React.JSX.Element => {
           element={<ProtectedRoute component={<ProfilePage />} />}
         >
           <Route index element={<ProfileFormPage />} />
-          <Route path="orders" element={<ProfileOrderPage />} />
+        </Route>
+        <Route
+          path={ROUTES.PROFILE_ORDERS}
+          element={<ProtectedRoute component={<OrderStream personal />} />}
+        >
+          <Route element={<ProfilePage />}>
+            <Route index element={<ProfileOrderPage />} />
+          </Route>
+          <Route path=":id" element={<OrderPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {backgroundLocation && (
         <Routes>
+          <Route path={ROUTES.FEED_ORDER} element={orderModal} />
+          <Route
+            path={ROUTES.PROFILE_ORDER}
+            element={<ProtectedRoute component={orderModal} />}
+          />
           <Route
             path={ROUTES.INGREDIENT}
             element={

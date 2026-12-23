@@ -6,6 +6,8 @@ import {
 } from '@krgaa/react-developer-burger-ui-components';
 import { Link, NavLink, useMatch } from 'react-router-dom';
 
+import { useAppSelector } from '@services/hooks';
+import { selectUser } from '@services/user/user-slice';
 import { ROUTES } from '@utils/constants';
 
 import styles from './app-header.module.css';
@@ -14,6 +16,7 @@ const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
   `${styles.link} ${isActive ? styles.link_active : ''}`;
 
 export const AppHeader = (): React.JSX.Element => {
+  const user = useAppSelector(selectUser);
   const isIngredientPage = Boolean(useMatch(ROUTES.INGREDIENT));
 
   return (
@@ -53,6 +56,7 @@ export const AppHeader = (): React.JSX.Element => {
         </Link>
         <NavLink
           to={ROUTES.PROFILE}
+          aria-label={user ? `Личный кабинет, ${user.name}` : 'Личный кабинет'}
           className={(state) =>
             `${getLinkClassName(state)} ${styles.link_position_last}`
           }
@@ -60,7 +64,9 @@ export const AppHeader = (): React.JSX.Element => {
           {({ isActive }) => (
             <>
               <ProfileIcon type={isActive ? 'primary' : 'secondary'} />
-              <p className="text text_type_main-default ml-2">Личный кабинет</p>
+              <p className="text text_type_main-default ml-2">
+                {user?.name ?? 'Личный кабинет'}
+              </p>
             </>
           )}
         </NavLink>

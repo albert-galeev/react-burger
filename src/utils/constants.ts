@@ -1,6 +1,8 @@
 import type { TIngredientType } from '@utils/types';
 
-export const API_BASE_URL = 'https://new-stellarburgers.education-services.ru/api';
+const API_HOST = 'new-stellarburgers.education-services.ru';
+export const API_BASE_URL = `https://${API_HOST}/api`;
+export const ORDERS_WS_URL = `wss://${API_HOST}/orders`;
 
 export const DEFAULT_OPTIONS = {
   method: 'POST',
@@ -19,12 +21,14 @@ export const ROUTES = {
   HOME: '/',
   INGREDIENT: '/ingredients/:id',
   FEED: '/feed',
+  FEED_ORDER: '/feed/:id',
   LOGIN: '/login',
   REGISTER: '/register',
   FORGOT_PASSWORD: '/forgot-password',
   RESET_PASSWORD: '/reset-password',
   PROFILE: '/profile',
   PROFILE_ORDERS: '/profile/orders',
+  PROFILE_ORDER: '/profile/orders/:id',
 } as const;
 
 export const INGREDIENT_TABS: { value: TIngredientType; title: string }[] = [

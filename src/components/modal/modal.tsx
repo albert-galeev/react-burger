@@ -32,7 +32,12 @@ export const Modal = ({ children, title, onClose }: TModalProps): React.JSX.Elem
   return ReactDOM.createPortal(
     <>
       <ModalOverlay onClick={onClose} />
-      <div className={`${styles.modal} pt-10 pr-10 pb-15 pl-10`}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title ?? 'Информация о заказе'}
+        className={`${styles.modal} pt-10 pr-10 pl-10`}
+      >
         {title && (
           <h2 className={`${styles.title} text text_type_main-large`}>{title}</h2>
         )}

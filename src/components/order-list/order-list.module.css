@@ -1,0 +1,59 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  scrollbar-gutter: stable;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--text-primary-color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: var(--background);
+  border-radius: var(--common-border-radius-s);
+  transition: background-color 0.2s;
+}
+
+.card:hover,
+.card:focus-visible {
+  background: var(--background-element);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.preview > span + span {
+  margin-right: -16px;
+}
+
+@media (width <= 1080px) {
+  .preview > span {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (width <= 400px) {
+  .preview > span {
+    width: 40px;
+    height: 40px;
+  }
+}
